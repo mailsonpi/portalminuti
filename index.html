@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d39">
+<title>Painel da Minuti</title>
+<style>
+.auth-screen{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}.auth-left{background:#101927;color:#fff;padding:clamp(30px,6vw,90px);display:flex;flex-direction:column;justify-content:space-between;min-height:550px}.auth-left .brand{margin:0}.auth-left h1{font-size:clamp(37px,5vw,74px);line-height:1.06;letter-spacing:-2.5px;margin:0 0 20px;max-width:650px}.auth-left p{font-size:18px;line-height:1.5;color:#abbccc;max-width:440px}.auth-right{display:grid;place-items:center;padding:34px}.auth-card{width:min(420px,100%);background:white;padding:34px;border:1px solid #e3e8ee;border-radius:18px;box-shadow:0 4px 30px #1422370a}.auth-card h2{font-size:27px;margin:0;letter-spacing:-.6px}.auth-card>p{color:#68788a;line-height:1.5;margin:10px 0 24px}.auth-card form{display:grid;gap:15px}.auth-card .btn{margin-top:4px}.auth-card .auth-message{font-size:13px;margin:15px 0 0;color:#68788a;min-height:20px}.auth-card .auth-message.error{color:#a62c2c}@media(max-width:680px){.auth-screen{grid-template-columns:1fr}.auth-left{min-height:auto;padding:28px;gap:28px}.auth-left h1{font-size:36px}.auth-left p{font-size:15px}.auth-right{padding:20px}.auth-card{padding:24px}}
+:root{--bg:#f2f5f7;--surface:#fff;--ink:#142237;--muted:#68788a;--line:#e3e8ee;--nav:#101927;--navMuted:#91a0b1;--accent:#166b68;--accent2:#a6f2d5;--danger:#a62c2c;--radius:16px;--shadow:0 5px 20px #1a2f4610}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}body{font-size:14px}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #75bdc0;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}a{color:inherit}button{color:inherit}button,input,select,textarea{border-radius:9px}button{border:0}button:active{transform:translateY(1px)}.app{display:grid;grid-template-columns:246px 1fr;min-height:100vh}.sidebar{background:var(--nav);color:white;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:29px 20px 22px;z-index:5}.brand{display:flex;align-items:center;gap:12px;margin:0 9px 44px}.brand-mark{width:42px;height:42px;border-radius:12px;background:#b6f5d9;color:#122329;display:grid;place-items:center;font-weight:900;font-size:26px;letter-spacing:-4px;padding-right:5px}.brand-name{font-size:24px;font-weight:900;letter-spacing:-1.3px;line-height:1}.brand-sub{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#8fa5b6;margin-top:6px}.nav-label{font-size:10px;text-transform:uppercase;font-weight:700;letter-spacing:1.5px;color:#7c8c9c;margin:0 12px 11px}.nav{display:grid;gap:6px}.nav button{text-align:left;display:flex;align-items:center;gap:13px;background:transparent;color:#aeb9c8;padding:13px 12px;border-radius:10px;font-weight:600}.nav button:hover{background:#ffffff0c;color:white}.nav button.active{background:#233747;color:#c6f8e6}.nicon{display:inline-grid;place-items:center;font-size:18px;line-height:1;min-width:24px}.side-bottom{margin-top:auto}.tvbox{padding:16px;border:1px solid #314153;border-radius:13px;background:#192635;margin-bottom:19px}.tvbox strong{font-size:14px}.tvbox p{color:#9cabbc;font-size:12px;margin:8px 0 13px;line-height:1.5}.tvbox button{width:100%;background:#b6f5d9;color:#102b2c;font-weight:750;padding:11px 9px;display:flex;justify-content:center;gap:8px;align-items:center}.side-status{color:#96a5b6;font-size:11px;display:flex;align-items:center;gap:7px;padding-left:7px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#68d8aa;flex:none}.main{min-width:0;padding:30px 36px 50px;max-width:1650px;width:100%;margin:0 auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:27px}.crumb{font-size:12px;color:var(--muted);font-weight:600}.crumb span{color:var(--ink)}.topright{display:flex;gap:12px;align-items:center}.live{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#4b6373;white-space:nowrap}.avatar{width:34px;height:34px;border:1px solid #cddbe1;background:#e7eef3;border-radius:50%;color:#375263;display:grid;place-items:center;font-size:12px;font-weight:800}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:23px}.page-heading h1{font-size:31px;letter-spacing:-1.15px;margin:0;font-weight:800;line-height:1.18}.page-heading p{color:var(--muted);margin:8px 0 0;font-size:14px;line-height:1.5}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn{padding:11px 15px;font-weight:700;display:inline-flex;align-items:center;gap:7px;justify-content:center;background:#fff;border:1px solid #dce4e9;color:#32465a;white-space:nowrap}.btn:hover{background:#f4f7f8}.btn.primary{background:#12645f;border-color:#12645f;color:white}.btn.primary:hover{background:#0d514c}.btn.danger{color:var(--danger);border-color:#e6cccc}.btn.small{padding:7px 10px;font-size:12px}.btn.ghost{background:transparent;border-color:transparent}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 19px;display:flex;align-items:center;gap:15px;min-width:0;box-shadow:var(--shadow)}.stat-icon{height:42px;width:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:#e0f3ee;color:#146a5f;font-size:21px;font-weight:700}.stat:nth-child(2) .stat-icon{background:#edf0fb;color:#515ba0}.stat:nth-child(3) .stat-icon{background:#fff2dc;color:#a56c19}.stat-label{color:var(--muted);font-size:12px;font-weight:650;margin-bottom:4px}.stat-value{font-size:25px;letter-spacing:-.8px;font-weight:800;line-height:1.1}.stat-detail{font-size:11px;color:#7a8996;margin-top:4px}.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0;overflow:hidden}.panel-head{display:flex;justify-content:space-between;align-items:center;padding:20px 21px 17px;border-bottom:1px solid var(--line);gap:9px}.panel-head h2{font-size:17px;letter-spacing:-.25px;margin:0}.panel-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.text-btn{border:0;color:var(--accent);background:transparent;font-weight:700;font-size:12px;padding:7px 0;white-space:nowrap}.text-btn:hover{text-decoration:underline}.dashgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:18px;align-items:start}.event-list{padding:4px 20px}.event{display:grid;grid-template-columns:68px 6px 1fr auto;gap:13px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);min-width:0}.event:last-child{border-bottom:0}.time{font-size:16px;font-weight:800;letter-spacing:-.35px}.time-end{font-size:11px;font-weight:500;color:var(--muted);margin-top:4px}.event-line{height:45px;border-radius:5px;background:var(--category,#208a77)}.event-title{font-weight:750;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.event-meta{color:var(--muted);font-size:12px;margin-top:5px;line-height:1.4;overflow-wrap:anywhere}.badge{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:6px;background:#e9f4f1;color:#25695d;font-size:10px;font-weight:750;white-space:nowrap}.badge.done{background:#eff2f4;color:#74808c}.badge.now{background:#e1f5e8;color:#21764c}.badge.attention{background:#fff1dc;color:#9a5b0b}.badge.urgent{background:#ffe9e9;color:#ae3232}.notice-list{display:grid;gap:12px;padding:16px}.notice{border-radius:11px;border:1px solid #dce8e4;background:#f7faf9;padding:14px 15px;overflow-wrap:anywhere}.notice.attention{background:#fffaf0;border-color:#f1e1c2}.notice.urgent{background:#fff4f4;border-color:#f1cece}.notice-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px}.notice-date{font-size:11px;color:#728291}.notice h3{font-size:14px;margin:0 0 6px;line-height:1.35}.notice p{margin:0;font-size:13px;line-height:1.5;color:#506275;white-space:pre-wrap}.notice-foot{font-size:11px;color:#7b8a99;margin-top:10px}.upcoming{margin-top:18px}.up-list{padding:0 20px}.up-row{display:grid;grid-template-columns:85px 1fr auto;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.up-row:last-child{border-bottom:0}.up-date{font-size:11px;color:var(--muted);font-weight:650}.up-date strong{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}.empty{padding:36px 20px;text-align:center;color:var(--muted);line-height:1.5;font-size:13px}.empty-mark{margin:0 auto 10px;background:#ebf2f1;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;color:#387c71;font-size:21px}.empty strong{display:block;color:var(--ink);margin-bottom:5px;font-size:14px}.demo-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;background:#fff5e5;border:1px solid #f2debb;border-radius:10px;color:#825820;font-size:12px;margin-bottom:17px}.demo-banner button{background:none;color:#825820;text-decoration:underline;font-weight:700;font-size:12px;padding:5px 0;white-space:nowrap}.filterbar{display:flex;gap:10px;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}.field-search{flex:1;min-width:160px}.filterbar input,.filterbar select{padding:10px 12px;border:1px solid #dce4e9;background:#fff;min-width:0;color:var(--ink)}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;min-width:580px}th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#637386;background:#f7f9fa;padding:12px 17px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:15px 17px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}tr:last-child td{border-bottom:0}.table-title{font-weight:750}.table-sub{color:var(--muted);font-size:12px;line-height:1.5;max-width:400px;margin-top:4px;overflow-wrap:anywhere}.row-actions{display:flex;gap:6px;justify-content:flex-end}.tabs{display:flex;gap:5px;padding:5px;background:#e6ecef;border-radius:11px;max-width:fit-content;margin-bottom:16px}.tabs button{background:transparent;padding:10px 17px;color:var(--muted);font-weight:700;font-size:13px}.tabs button.active{background:white;color:var(--ink);box-shadow:0 2px 4px #1425360e}.admin-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:19px;color:var(--muted);font-size:12px}.muted{color:var(--muted)}.hidden{display:none!important}
+dialog{border:0;border-radius:20px;padding:0;width:min(570px,calc(100% - 25px));max-height:calc(100vh - 30px);box-shadow:0 20px 60px #10192755;color:var(--ink)}dialog::backdrop{background:#152133a0;backdrop-filter:blur(3px)}.modal-head{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-head h2{margin:0;font-size:20px;letter-spacing:-.4px}.modal-head button{background:#f0f3f5;width:34px;height:34px;font-size:20px;font-weight:600}.form-body{display:grid;gap:15px;padding:22px 24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form-field{display:grid;gap:6px;min-width:0}.form-field label{font-size:12px;font-weight:700}.form-field input,.form-field select,.form-field textarea{padding:11px 12px;border:1px solid #d5dfe5;color:var(--ink);background:white;min-width:0;width:100%}.form-field textarea{min-height:85px;resize:vertical}.form-field small{font-size:11px;color:var(--muted);line-height:1.45}.modal-footer{padding:17px 24px;border-top:1px solid var(--line);display:flex;gap:9px;justify-content:flex-end;background:#fafcfd}.toast{position:fixed;bottom:22px;right:22px;padding:13px 17px;border-radius:11px;background:#173e35;color:white;box-shadow:0 5px 25px #0002;font-size:13px;font-weight:600;z-index:20;max-width:calc(100vw - 44px)}.toast.error{background:#9b2d2d}
+.tv{background:#101b28;color:#f6f9fb;min-height:100vh;padding:clamp(20px,3.2vw,56px);display:flex;flex-direction:column;gap:clamp(15px,2vw,32px)}.tv-head{display:flex;justify-content:space-between;align-items:center;gap:20px}.tv-brand{display:flex;gap:15px;align-items:center}.tv-brand .brand-mark{width:52px;height:52px;font-size:32px}.tv-brand h2{margin:0;font-size:clamp(23px,2vw,36px);letter-spacing:-1px}.tv-brand p{margin:6px 0 0;color:#95adbd;font-size:clamp(10px,1vw,15px);text-transform:uppercase;letter-spacing:1.5px}.tv-clock{text-align:right}.tv-clock strong{font-size:clamp(36px,4.3vw,80px);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-2px;color:#b6f5d9}.tv-clock p{font-size:clamp(14px,1.35vw,24px);margin:5px 0 0;color:#c6d3de;text-transform:capitalize}.tv-content{display:grid;grid-template-columns:1.18fr 1fr;gap:clamp(14px,2vw,30px);flex:1;min-height:0}.tv-panel{background:#192737;border:1px solid #324556;border-radius:20px;min-width:0;overflow:hidden;display:flex;flex-direction:column}.tv-panel-head{padding:clamp(15px,1.8vw,30px);display:flex;justify-content:space-between;align-items:center;gap:7px;border-bottom:1px solid #324556}.tv-panel-head h1{font-size:clamp(23px,2.5vw,44px);margin:0;letter-spacing:-1px}.tv-panel-head small{font-size:clamp(13px,1.3vw,20px);color:#a6b9c7}.tv-events{padding:0 clamp(14px,1.7vw,30px)}.tv .event{grid-template-columns:clamp(70px,7vw,140px) 7px 1fr auto;gap:clamp(9px,1.2vw,22px);padding:clamp(13px,1.7vw,28px) 0;border-color:#314354}.tv .time{font-size:clamp(24px,2.6vw,45px);color:#e6f8f1}.tv .time-end,.tv .event-meta{font-size:clamp(13px,1.25vw,23px);color:#abc0ce}.tv .event-title{font-size:clamp(18px,2vw,36px);color:#f4f8fa}.tv .event-line{height:58px}.tv .badge{font-size:clamp(10px,1vw,16px);padding:6px 9px}.tv .badge.done{background:#394957;color:#bdc5cc}.tv .notice-list{padding:clamp(14px,1.5vw,25px);gap:clamp(12px,1.3vw,23px)}.tv .notice{background:#223746;border-color:#436052;padding:clamp(14px,1.6vw,27px);border-radius:15px}.tv .notice.attention{background:#3b3328;border-color:#735b34}.tv .notice.urgent{background:#4b2c32;border-color:#82494e}.tv .notice h3{font-size:clamp(19px,2vw,35px);line-height:1.2;color:white}.tv .notice p{overflow-wrap:anywhere;font-size:clamp(15px,1.5vw,26px);color:#d1deea;line-height:1.4}.tv .notice-date,.tv .notice-foot{font-size:clamp(12px,1vw,17px);color:#b4c4d0}.tv .empty{color:#a4b8c7;font-size:20px;padding:65px 20px}.tv .empty strong{color:white;font-size:22px}.tv-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#a9bbca;font-size:13px}.tv-foot .actions button{background:#233747;border-color:#415264;color:#e0e7ec;font-size:12px}.tv-demo{color:#ffcf86;font-size:12px}.tv:fullscreen{overflow:auto}
+@media(min-width:701px) and (orientation:landscape){.tv{height:100vh;min-height:0;overflow:hidden}.tv-panel-head{flex:none}.tv-events,.tv .notice-list{flex:1;min-height:0;overflow:auto}.tv-content{min-height:0}.tv-foot{flex:none}}
+@media(min-width:1300px){.main{padding:35px 44px 50px}.stat{padding:22px}.dashgrid{gap:22px}.panel-head{padding:23px}.event-list{padding:4px 23px}.event{padding:20px 0}}
+@media(max-width:1000px){.app{grid-template-columns:205px 1fr}.sidebar{padding:23px 14px}.main{padding:25px 22px}.dashgrid{grid-template-columns:1fr}.stat{padding:13px;gap:9px}.stat-icon{width:36px;height:36px}.stat-detail{display:none}.page-heading{align-items:flex-start}.page-heading h1{font-size:26px}}
+@media(max-width:680px){.app{display:block}.sidebar{position:relative;height:auto;padding:12px 14px}.brand{margin:0 0 11px}.brand-mark{width:34px;height:34px;font-size:22px}.brand-name{font-size:20px}.brand-sub{font-size:9px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{flex:1;justify-content:center;white-space:nowrap;padding:10px 6px;font-size:12px;gap:5px}.nicon{font-size:16px;min-width:auto}.main{padding:17px 14px 32px}.topbar{margin-bottom:18px}.avatar{display:none}.page-heading{flex-direction:column;gap:11px;margin-bottom:15px}.page-heading h1{font-size:25px}.page-heading p{font-size:13px}.cards{gap:7px;margin-bottom:14px}.stat{display:block;padding:11px 8px}.stat-icon{width:28px;height:28px;margin-bottom:7px;font-size:16px;border-radius:8px}.stat-value{font-size:22px}.stat-label{font-size:10px}.dashgrid{gap:13px}.panel-head{padding:16px}.event-list{padding:0 13px}.event{grid-template-columns:53px 4px 1fr auto;gap:9px}.event-title{font-size:13px}.event-meta{font-size:11px}.time{font-size:14px}.badge{font-size:9px;padding:4px 6px}.event-line{height:38px}.notice-list{padding:12px}.btn{padding:10px 12px;font-size:12px}.demo-banner{font-size:11px}.form-grid{grid-template-columns:1fr}.tv-content{display:grid;grid-template-columns:1fr}.tv-head{align-items:flex-start}.tv-brand .brand-mark{width:38px;height:38px;font-size:24px}.tv-brand h2{font-size:19px}.tv-clock strong{font-size:32px}.tv-clock p{font-size:12px}.tv-foot{flex-wrap:wrap}.tv .event{grid-template-columns:65px 5px 1fr auto}.tv .event-line{height:45px}.tv .event-title{font-size:17px}}
+/* Identidade Minuti: vermelho e azul-escuro, aplicada a todas as telas. */
+:root{--nav:#111d38;--accent:#c5223b;--accent2:#fce9ed;--ink:#15213c;--bg:#f2f4f8}
+.brand-mark{background:#e52c44;color:white;letter-spacing:-4px}.brand-sub{color:#a5b3ce;font-size:9px;letter-spacing:1.1px}
+.auth-left,.tv{background:#101d39}.auth-left{border-right:5px solid #e52c44}.nav button.active{background:#263452;color:#fff;box-shadow:inset 3px 0 #e52c44}
+.tvbox{background:#1a2949;border-color:#354365}.tvbox button{background:#e52c44;color:white}.tvbox button:hover{background:#c82237}
+.btn.primary{background:#c5223b;border-color:#c5223b;color:#fff}.btn.primary:hover{background:#a71c31;border-color:#a71c31}
+.stat-icon{background:#fce7eb;color:#bd233a}.stat:nth-child(4) .stat-icon{background:#e8edf9;color:#243b74}
+.cards{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.tv-panel{background:#1a2a49;border-color:#394d70}.tv-panel-head{border-color:#394d70}.tv-clock strong{color:#fff}.tv .time{color:white}.tv .event{border-color:#394d70}.tv .notice{background:#263653;border-color:#425b7d}.tv .notice.attention{background:#40342a;border-color:#765e35}.tv .notice.urgent{background:#472b3d;border-color:#9d4053}
+.tv-foot .actions button{background:#263653;border-color:#425b7d}.toast{background:#192b4d;color:#fff}.request-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.badge.suggest{background:#e8edfb;color:#3b4f91}.badge.pending{background:#fff2e0;color:#8f5b13}.badge.progress{background:#e6edfa;color:#2f5094}.badge.complete{background:#e3f1e9;color:#236646}.request-body{max-width:350px;white-space:pre-wrap}.role-tag{font-size:11px;padding:6px 9px;font-weight:700;background:#e9edf5;color:#31466f;border-radius:7px}
+@media(max-width:680px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.request-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.nav button{flex:none}.auth-left{border-right:0;border-bottom:4px solid #e52c44}}
+</style>
+</head>
+<body>
+<section class="auth-screen" id="auth-screen">
+<div class="auth-left"><div class="brand"><div class="brand-mark">m.</div><div><div class="brand-name">minuti</div><div class="brand-sub">PAINEL DA MINUTI</div></div></div><div><h1>Painel da Minuti</h1><p>Compromissos, avisos e solicitações de clientes em um só lugar.</p></div><span class="side-status"><i class="dot"></i> Acesso interno da equipe</span></div>
+<div class="auth-right"><div class="auth-card"><h2>Acessar painel</h2><p>Entre com a sua conta autorizada. Novas contas precisam de confirmação por e-mail.</p>
+<form id="login-form"><div class="form-field"><label for="login-email">E-mail</label><input id="login-email" type="email" autocomplete="username" placeholder="seu@email.com" required></div><div class="form-field"><label for="login-password">Senha</label><input id="login-password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required></div><button class="btn primary" id="login-btn" type="submit" value="login">Entrar</button><button class="btn" type="submit" value="signup" id="signup-btn">Criar primeiro acesso</button></form>
+<p id="auth-message" class="auth-message" role="status" aria-live="polite">Conectando ao Supabase…</p>
+<button class="text-btn hidden" id="auth-signout" data-action="logout">Sair da conta</button>
+</div></div></section>
+<div class="app hidden" id="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark" aria-hidden="true">m.</div><div><div class="brand-name">minuti</div><div class="brand-sub">PAINEL DA MINUTI</div></div></div>
+ <div class="nav-label">Organização</div>
+ <nav class="nav" aria-label="Menu principal">
+  <button data-view="dashboard" class="active"><span class="nicon" aria-hidden="true">▦</span> Visão geral</button>
+  <button data-view="agenda"><span class="nicon" aria-hidden="true">▣</span> Compromissos</button>
+  <button data-view="avisos"><span class="nicon" aria-hidden="true">▤</span> Avisos</button>
+  <button data-view="requests"><span class="nicon" aria-hidden="true">☷</span> Solicitações</button>
+  <button data-view="admin" data-admin-only><span class="nicon" aria-hidden="true">✎</span> Gerenciar</button>
+  <button data-view="access" data-admin-only><span class="nicon" aria-hidden="true">♙</span> Acessos</button>
+ </nav>
+ <div class="side-bottom">
+  <div class="tvbox"><strong>Painel para TV</strong><p>Exiba os compromissos do dia e os avisos para toda a equipe.</p><button data-action="open-tv"><span aria-hidden="true">▣</span> Abrir painel TV ↗</button></div>
+  <div class="side-status"><i class="dot"></i><span id="save-status">Conectando ao banco…</span></div>
+ </div>
+</aside>
+<main class="main">
+ <div class="topbar"><div class="crumb">Painel da Minuti <span> / </span><span id="crumb">Visão geral</span></div><div class="topright"><span class="live"><i class="dot"></i><span id="mini-clock"></span></span><button class="btn small" data-action="logout">Sair</button><div class="avatar" aria-label="Minuti Studio">MS</div></div></div>
+ <div id="demo"></div>
+ <section id="content"></section>
+</main>
+</div>
+<section class="tv hidden" id="tv" aria-label="Painel de televisão">
+ <header class="tv-head"><div class="tv-brand"><div class="brand-mark" aria-hidden="true">m.</div><div><h2>Painel da Minuti</h2><p>Minuti Studio</p></div></div><div class="tv-clock"><strong id="tv-clock"></strong><p id="tv-date"></p></div></header>
+ <main class="tv-content"><section class="tv-panel"><header class="tv-panel-head"><h1>Compromissos de hoje</h1><small id="tv-event-count"></small></header><div id="tv-events" class="tv-events"></div></section><section class="tv-panel"><header class="tv-panel-head"><h1>Avisos</h1><small id="tv-notice-count"></small></header><div id="tv-notices" class="notice-list"></div></section></main>
+ <footer class="tv-foot"><div><span id="tv-pages"></span> <span id="tv-demo" class="tv-demo"></span></div><div class="actions"><button class="btn small" data-action="fullscreen">⛶ Tela cheia</button><button class="btn small" data-action="exit-tv" id="tv-admin">← Administração</button><button class="btn small" data-action="logout">Sair</button></div></footer>
+</section>
+<dialog id="modal"></dialog>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<input type="file" id="import-file" accept=".json,application/json" class="hidden">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<script src="./config.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ZONE='America/Sao_Paulo';
+const TYPES={Reunião:'#258e7d',Gravação:'#7769be',Visita:'#ce8b37',Entrega:'#4a82bc',Interno:'#74869b',Outro:'#808c95'};
+const PRIORITIES={normal:'Informativo',attention:'Atenção',urgent:'Importante'};
+const fmt=(d,opts)=>new Intl.DateTimeFormat('pt-BR',{timeZone:ZONE,...opts}).format(d);
+const dateKey=(d=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const today=()=>dateKey();
+const parseDate=d=>new Date(d+'T12:00:00Z');
+const dateLabel=(d,opts={day:'2-digit',month:'short'})=>d?fmt(parseDate(d),opts):'';
+const addDays=(d,n)=>{let value=parseDate(d);value.setUTCDate(value.getUTCDate()+n);return dateKey(value)};
+const clock=()=>fmt(new Date(),{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(parseDate(v).valueOf())&&dateKey(parseDate(v))===v;
+const validTime=v=>typeof v==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+let storageOK=false,toastTimer,db=null,session=null,role=null,syncing=false,writing=false,syncAt='',syncError='',sessionEpoch=0,authReady=false;
+const tables={events:'minuti_painel_events',notices:'minuti_painel_notices',requests:'minuti_painel_requests',access:'minuti_painel_access_invites'};
+const conf=window.MINUTI_CONFIG||{};
+const configured=typeof conf.url==='string'&&/^https:\/\/[^ ]+\.supabase\.co\/?$/.test(conf.url)&&!conf.url.includes('SEU-PROJETO')&&typeof conf.publishableKey==='string'&&conf.publishableKey.startsWith('sb_publishable_')&&!conf.publishableKey.includes('SUBSTITUA');
+function normalize(raw){
+ if(!raw||!Array.isArray(raw.events)||!Array.isArray(raw.notices))throw Error('Formato inválido');
+ const ids=new Set();
+ const idOf=o=>{let id=typeof o.id==='string'&&o.id&&!ids.has(o.id)?o.id:uid();ids.add(id);return id};
+ const str=(v,max)=>String(v??'').slice(0,max);
+ return {events:raw.events.map(o=>{
+ if(!o||!validDate(o.date)||!validTime(o.start)||(o.end&&(!validTime(o.end)||o.end<=o.start))||!String(o.title??'').trim())throw Error('Compromisso inválido');
+ return {id:idOf(o),title:str(o.title,130),date:o.date,start:o.start,end:o.end||'',type:Object.hasOwn(TYPES,o.type)?o.type:'Outro',owner:str(o.owner,100),location:str(o.location,100),notes:str(o.notes,500),demo:o.demo===true};
+ }),notices:raw.notices.map(o=>{
+ if(!o||!String(o.title??'').trim()||!String(o.body??'').trim()||(o.from&&!validDate(o.from))||(o.to&&!validDate(o.to))||(o.from&&o.to&&o.to<o.from))throw Error('Aviso inválido');
+ return {id:idOf(o),title:str(o.title,130),body:str(o.body,360),priority:Object.hasOwn(PRIORITIES,o.priority)?o.priority:'normal',from:o.from||'',to:o.to||'',author:str(o.author,100),demo:o.demo===true};
+ })};
+}
+let data={events:[],notices:[],requests:[],access:[]};
+let view='dashboard',adminTab='events',filter={query:'',date:'',status:'all'},tvMode=new URLSearchParams(location.search).get('tv')==='1',lastDay=today(),lastMinute=clock(),tvPage=0,tvStamp=Date.now();
+function notify(msg,error=false){const el=$('#toast');el.classList.toggle('error',error);el.textContent=msg;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),4500)}
+function authMessage(message,error=false){const e=$('#auth-message');e.textContent=message;e.classList.toggle('error',error)}
+function showLogin(message='Entre para continuar.',error=false){if($('#modal').open)$('#modal').close();role=null;data={events:[],notices:[],requests:[],access:[]};$('#app').classList.add('hidden');$('#tv').classList.add('hidden');$('#auth-screen').classList.remove('hidden');$('#auth-signout').classList.toggle('hidden',!session);authMessage(message,error)}
+function check(result){if(result.error)throw result.error;return result.data}
+function fromDB(key,row){return key==='events'?{id:row.id,title:row.title,date:row.date,start:row.start_time.slice(0,5),end:row.end_time?.slice(0,5)||'',type:row.type,owner:row.owner,location:row.location,notes:row.notes,demo:false}:{id:row.id,title:row.title,body:row.body,priority:row.priority,from:row.starts_on||'',to:row.ends_on||'',author:row.author,demo:false}}
+function toDB(key,row){return key==='events'?{id:row.id,title:row.title,date:row.date,start_time:row.start,end_time:row.end||null,type:row.type,owner:row.owner||'',location:row.location||'',notes:row.notes||''}:{id:row.id,title:row.title,body:row.body,priority:row.priority,starts_on:row.from||null,ends_on:row.to||null,author:row.author||''}}
+async function fetchRows(key){let result=[],offset=0;for(;;){const rows=check(await db.from(tables[key]).select('*').order('id').range(offset,offset+499));result.push(...rows.map(r=>fromDB(key,r)));if(rows.length<500)return result;offset+=500}}
+async function fetchExtra(key){
+ let result=[],offset=0;for(;;){const rows=check(await db.from(tables[key]).select('*').order(key==='access'?'email':'id').range(offset,offset+499));result.push(...rows);if(rows.length<500)return result;offset+=500}
+}
+async function sync(force=false){
+ if(!db||!session||syncing||(!force&&writing))return false;
+ syncing=true;const epoch=sessionEpoch;
+ try{
+  const membership=check(await db.from('minuti_painel_members').select('role').eq('user_id',session.user.id).maybeSingle());
+  if(epoch!==sessionEpoch)return false;
+  if(!membership){showLogin('Esta conta não possui autorização para o painel. Fale com o administrador.',true);return false}
+  const previous=role;
+  const [events,notices,requests,access]=await Promise.all([fetchRows('events'),fetchRows('notices'),membership.role==='viewer'?[]:fetchExtra('requests'),membership.role==='admin'?fetchExtra('access'):[]]);
+  if(epoch!==sessionEpoch)return false;
+  role=membership.role;if(previous&&previous!==role&&$('#modal').open)$('#modal').close();if(role==='viewer'){tvMode=true;if($('#modal').open)$('#modal').close()}const fresh={...normalize({events,notices}),requests,access},changed=JSON.stringify(fresh)!==JSON.stringify(data)||previous!==role;
+  data=fresh;storageOK=true;syncError='';syncAt=clock();
+  if(changed||force||$('#auth-screen').classList.contains('hidden')===false){render()}else updateSyncStatus();
+  return true
+ }catch(e){if(epoch!==sessionEpoch)return false;storageOK=false;syncError='Falha de conexão';if(!role)showLogin('Não foi possível acessar o banco. Verifique a conexão ou a configuração.',true);else updateSyncStatus();console.error('Sincronização:',e.message);return false}
+ finally{syncing=false}
+}
+function updateSyncStatus(){const status=storageOK?'Banco sincronizado às '+syncAt:'Conexão indisponível · tentando novamente';$('#save-status').textContent=status;if(tvMode)$('#tv-demo').textContent=' · '+status}
+async function saveRecord(key,entry,isEdit){
+ if(role!=='admin'||writing)return false;writing=true;
+ try{const payload=toDB(key,entry);const result=isEdit?await db.from(tables[key]).update(payload).eq('id',entry.id).select('id').maybeSingle():await db.from(tables[key]).insert(payload).select('id').single();if(!check(result))throw Error('Registro inexistente ou acesso negado.');
+  while(syncing)await new Promise(r=>setTimeout(r,60));const synced=await sync(true);notify(synced?(isEdit?'Registro atualizado no banco.':'Registro salvo no banco.'):'Registro salvo. A atualização do painel será retomada quando a conexão voltar.');return true
+ }catch(e){notify('Não foi possível salvar: '+(e.message||'verifique a conexão'),true);return false}finally{writing=false}
+}
+async function removeRecord(key,id){
+ if(role!=='admin'||writing)return;writing=true;
+ try{if(!check(await db.from(tables[key]).delete().eq('id',id).select('id').maybeSingle()))throw Error('Registro inexistente ou acesso negado.');while(syncing)await new Promise(r=>setTimeout(r,60));await sync(true);notify('Registro excluído do banco.')}
+ catch(e){notify('Não foi possível excluir: '+(e.message||'verifique a conexão'),true)}finally{writing=false}
+}
+async function importBackup(next){
+ if(role!=='admin'||writing)return;writing=true;let count=0;
+ try{for(const key of ['events','notices']){const records=next[key].filter(r=>!r.demo).map(r=>toDB(key,{...r,id:uid()}));for(let i=0;i<records.length;i+=100){const chunk=records.slice(i,i+100);check(await db.from(tables[key]).insert(chunk));count+=chunk.length}}
+ while(syncing)await new Promise(r=>setTimeout(r,60));await sync(true);notify(count+' registros acrescentados ao banco.')}
+ catch(e){await sync(true);notify('Importação interrompida. '+count+' registros foram acrescentados. '+(e.message||''),true)}finally{writing=false}
+}
+async function logout(){
+ if(db){try{await db.auth.signOut({scope:'local'})}catch{}}
+ sessionEpoch++;session=null;showLogin('Você saiu da conta.');
+}
+async function initAuth(){
+ if(!configured){authMessage('Configure a URL e a chave publicável em config.js.',true);$('#login-btn').disabled=true;$('#signup-btn').disabled=true;return}
+ if(!window.supabase){authMessage('Não foi possível carregar o serviço Supabase. Verifique a internet.',true);$('#login-btn').disabled=true;$('#signup-btn').disabled=true;return}
+ db=window.supabase.createClient(conf.url,conf.publishableKey,{auth:{storageKey:'minuti-painel-online-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+ try{const result=await db.auth.getSession();if(result.error)throw result.error;session=result.data.session;authReady=true;if(session)await sync(true);else showLogin('');}catch{authReady=true;showLogin('Não foi possível recuperar a sessão. Entre novamente.',true)}
+ db.auth.onAuthStateChange((event,next)=>{setTimeout(()=>{
+  if(event==='SIGNED_OUT'){sessionEpoch++;session=null;showLogin('Sessão encerrada.');return}
+  if(next){const changed=!session||session.user.id!==next.user.id;if(changed)sessionEpoch++;session=next;if(changed||!role)sync(true)}
+ },0)});
+}
+$('#login-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(!db||!authReady)return;const b=$('#login-btn'),c=$('#signup-btn'),signup=e.submitter?.value==='signup';b.disabled=c.disabled=true;authMessage(signup?'Criando conta…':'Entrando…');
+ try{
+  const credentials={email:$('#login-email').value.trim(),password:$('#login-password').value};
+  if(signup){if(credentials.password.length<8){authMessage('Use uma senha de pelo menos 8 caracteres.',true);return}const result=await db.auth.signUp(credentials);if(result.error)throw result.error;$('#login-password').value='';if(result.data.session){sessionEpoch++;session=result.data.session;await sync(true)}else authMessage('Confira sua caixa de e-mail e confirme o cadastro. Depois volte ao painel e clique em Entrar.');return}
+  const result=await db.auth.signInWithPassword(credentials);if(result.error)throw result.error;sessionEpoch++;session=result.data.session;$('#login-password').value='';await sync(true)
+ }catch(e){authMessage(signup?'Não foi possível cadastrar. '+(e.message||'Tente novamente.'):'Não foi possível entrar. Verifique o e-mail e a senha ou a confirmação da conta.',true)}finally{b.disabled=c.disabled=false}
+});
+function sorted(events=data.events){return [...events].sort((a,b)=>(a.date+a.start+a.title).localeCompare(b.date+b.start+b.title))}
+function active(n,d=today()){return (!n.from||n.from<=d)&&(!n.to||n.to>=d)}
+function noticesSorted(items){const rank={urgent:0,attention:1,normal:2};return [...items].sort((a,b)=>rank[a.priority]-rank[b.priority]||b.from.localeCompare(a.from)||a.title.localeCompare(b.title))}
+function eventStatus(e){const d=today(),t=clock();if(e.date<d||(e.date===d&&((e.end&&e.end<=t)||(!e.end&&e.start<t))))return ['Encerrado','done'];if(e.date===d&&e.start<=t&&(!e.end||e.end>t))return ['Agora','now'];return ['Agendado','']}
+function eventMarkup(e){const status=eventStatus(e);return '<article class="event"><div><div class="time">'+esc(e.start)+'</div>'+(e.end?'<div class="time-end">até '+esc(e.end)+'</div>':'')+'</div><div class="event-line" style="--category:'+TYPES[e.type]+'"></div><div><div class="event-title">'+esc(e.title)+'</div><div class="event-meta">'+esc([e.type,e.owner,e.location].filter(Boolean).join(' • '))+'</div></div><span class="badge '+status[1]+'">'+status[0]+'</span></article>'}
+function noticeMarkup(n){let valid=n.from||n.to?(n.from?'De '+dateLabel(n.from):'')+(n.to?(n.from?' até ':'Até ')+dateLabel(n.to):''):'Sem prazo';return '<article class="notice '+n.priority+'"><div class="notice-top"><span class="badge '+n.priority+'">● '+PRIORITIES[n.priority]+'</span><span class="notice-date">'+esc(valid)+'</span></div><h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p>'+(n.author?'<div class="notice-foot">'+esc(n.author)+'</div>':'')+'</article>'}
+function empty(title,desc,mark='✓'){return '<div class="empty"><div class="empty-mark">'+mark+'</div><strong>'+title+'</strong>'+desc+'</div>'}
+function heading(title,sub,actions=''){return '<div class="page-heading"><div><h1>'+title+'</h1><p>'+sub+'</p></div><div class="actions">'+actions+'</div></div>'}
+const addEvent='<button class="btn primary" data-action="new-event">＋ Novo compromisso</button>',addNotice='<button class="btn primary" data-action="new-notice">＋ Novo aviso</button>',openTVBtn='<button class="btn" data-action="open-tv">▣ Abrir TV ↗</button>';
+function dashboard(){
+ const d=today(),e=sorted().filter(a=>a.date===d),n=noticesSorted(data.notices.filter(a=>active(a))),pending=e.filter(a=>eventStatus(a)[1]!=='done'),future=sorted().filter(a=>a.date>d).slice(0,4);
+ return heading('Painel da Minuti',cap(fmt(new Date(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})),openTVBtn+(role==='admin'?addEvent:addRequest))+
+ '<div class="cards">'+[
+ ['▣','Compromissos hoje',e.length,'Total da agenda do dia'],
+ ['◷','Ainda hoje',pending.length,'Em andamento ou agendados'],
+ ['▤','Avisos ativos',n.length,'Visíveis no painel da TV'],['☷','Solicitações abertas',data.requests.filter(r=>r.status!=='resolvido').length,'Pendências dos clientes']
+ ].map(s=>'<div class="stat"><div class="stat-icon">'+s[0]+'</div><div><div class="stat-label">'+s[1]+'</div><div class="stat-value">'+s[2]+'</div><div class="stat-detail">'+s[3]+'</div></div></div>').join('')+'</div>'+
+ '<div class="dashgrid"><div><section class="panel"><header class="panel-head"><div><h2>Compromissos de hoje</h2><p>Horário de Brasília</p></div><button class="text-btn" data-view="agenda">Ver agenda →</button></header><div class="event-list">'+(e.length?e.map(eventMarkup).join(''):empty('Nenhum compromisso hoje','Cadastre um compromisso para organizar o dia.'))+'</div></section>'+
+ '<section class="panel upcoming"><header class="panel-head"><div><h2>Próximos compromissos</h2><p>Após o dia de hoje</p></div><button class="text-btn" data-view="agenda">Ver todos →</button></header><div class="up-list">'+(future.length?future.map(a=>'<div class="up-row"><div class="up-date"><strong>'+esc(dateLabel(a.date,{day:'2-digit',month:'2-digit'}))+'</strong>'+esc(cap(dateLabel(a.date,{weekday:'short'})))+'</div><div><div class="event-title">'+esc(a.title)+'</div><div class="event-meta">'+esc([a.type,a.owner].filter(Boolean).join(' • '))+'</div></div><span class="time">'+esc(a.start)+'</span></div>').join(''):empty('Sem próximos compromissos','Novas agendas aparecerão aqui.'))+'</div></section></div>'+
+ '<section class="panel"><header class="panel-head"><div><h2>Avisos da equipe</h2><p>Visíveis no painel em tempo real</p></div>'+(role==='admin'?'<button class="text-btn" data-action="new-notice">＋ Novo aviso</button>':'')+'</header><div class="notice-list">'+(n.length?n.map(noticeMarkup).join(''):empty('Nenhum aviso ativo','Os comunicados cadastrados aparecerão aqui.','▤'))+'</div></section></div>';
+}
+function filterItems(kind,items){
+ const q=filter.query.trim().toLocaleLowerCase('pt-BR');
+ return items.filter(x=>(!q||[x.title,x.owner,x.location,x.type,x.notes,x.body,x.author].filter(Boolean).join(' ').toLocaleLowerCase('pt-BR').includes(q))&&(!filter.date||x.date===filter.date)&&(filter.status==='all'||(kind==='notices'?(filter.status==='active'?active(x):filter.status==='scheduled'?!!x.from&&x.from>today():!!x.to&&x.to<today()):filter.status==='today'?x.date===today():filter.status==='future'?x.date>today():x.date<today())));
+}
+function listTable(kind){
+ const ev=kind==='events';
+ const items=filterItems(kind,ev?sorted():noticesSorted(data.notices));
+ const options=ev?[['all','Todos os dias'],['today','Hoje'],['future','Próximos'],['past','Anteriores']]:[['all','Todos os avisos'],['active','Ativos'],['scheduled','Programados'],['expired','Expirados']];
+ return '<section class="panel"><div class="filterbar"><input class="field-search" id="search" aria-label="Pesquisar" placeholder="Pesquisar '+(ev?'compromissos':'avisos')+'..." value="'+esc(filter.query)+'"><select id="status-filter" aria-label="Filtrar">'+options.map(([v,l])=>'<option value="'+v+'" '+(v===filter.status?'selected':'')+'>'+l+'</option>').join('')+'</select>'+(ev?'<input type="date" id="date-filter" aria-label="Filtrar por data" value="'+esc(filter.date)+'">':'')+'<button class="btn small" data-action="clear-filter">Limpar</button></div><div id="table-area">'+tableBody(kind,items)+'</div></section>';
+}
+function tableBody(kind,items){
+ const ev=kind==='events';
+ if(!items.length)return empty('Nenhum registro encontrado','Cadastre um novo '+(ev?'compromisso':'aviso')+' ou altere os filtros.');
+ return '<div class="table-wrap"><table><thead><tr>'+(ev?'<th>Compromisso</th><th>Data</th><th>Horário</th><th>Responsável</th><th>Status</th>':'<th>Aviso</th><th>Exibição</th><th>Prioridade</th><th>Status</th>')+(role==='admin'?'<th style="text-align:right">Ações</th>':'')+'</tr></thead><tbody>'+items.map(x=>{
+ let stat=ev?eventStatus(x):active(x)?['Ativo','now']:x.from&&x.from>today()?['Programado','']:['Expirado','done'];
+ let cols=ev?'<td><div class="table-title">'+esc(x.title)+'</div><div class="table-sub">'+esc([x.type,x.location,x.notes].filter(Boolean).join(' • '))+'</div></td><td>'+esc(dateLabel(x.date,{day:'2-digit',month:'2-digit',year:'numeric'}))+'</td><td>'+esc(x.start+(x.end?' – '+x.end:''))+'</td><td>'+esc(x.owner||'—')+'</td>':'<td><div class="table-title">'+esc(x.title)+'</div><div class="table-sub">'+esc(x.body)+'</div></td><td>'+esc((x.from?dateLabel(x.from):'Imediata')+' — '+(x.to?dateLabel(x.to):'Sem prazo'))+'</td><td><span class="badge '+x.priority+'">'+PRIORITIES[x.priority]+'</span></td>';
+ return '<tr>'+cols+'<td><span class="badge '+stat[1]+'">'+stat[0]+'</span></td>'+(role==='admin'?'<td><div class="row-actions"><button class="btn small" data-action="edit-'+(ev?'event':'notice')+'" data-id="'+esc(x.id)+'">Editar</button><button class="btn small danger" data-action="delete-'+(ev?'event':'notice')+'" data-id="'+esc(x.id)+'">Excluir</button></div></td>':'')+'</tr>';
+ }).join('')+'</tbody></table></div>';
+}
+function admin(){return heading('Gerenciar registros','Cadastre e atualize as informações que aparecem no painel.',openTVBtn+addEvent+'<button class="btn" data-action="new-notice">＋ Novo aviso</button>')+'<div class="tabs"><button data-tab="events" class="'+(adminTab==='events'?'active':'')+'">Compromissos ('+data.events.length+')</button><button data-tab="notices" class="'+(adminTab==='notices'?'active':'')+'">Avisos ('+data.notices.length+')</button></div>'+listTable(adminTab)+'<div class="admin-footer"><span>Dados armazenados no Supabase. Exportação manual de backup disponível.</span><div class="actions"><button class="btn small" data-action="export">Exportar backup</button><button class="btn small" data-action="import">Importar backup</button></div></div>'}
+const REQUEST_KIND={solicitacao:'Solicitação',sugestao:'Sugestão'};
+const REQUEST_STATUS={pendente:['Pendente','pending'],andamento:['Em andamento','progress'],resolvido:['Resolvido','complete']};
+const ROLE_LABEL={admin:'Administrador',employee:'Funcionário',viewer:'TV · Somente leitura'};
+const addRequest='<button class="btn primary" data-action="new-request">＋ Nova solicitação</button>';
+let requestFilter={query:'',status:'all',kind:'all'};
+function reqCanEdit(r){return role==='admin'||(role==='employee'&&r.created_by===session?.user?.id)}
+function requestRows(){
+ const items=[...data.requests].sort((a,b)=>b.created_at.localeCompare(a.created_at)).filter(r=>(requestFilter.status==='all'||r.status===requestFilter.status)&&(requestFilter.kind==='all'||r.kind===requestFilter.kind)&&[r.client,r.title,r.body,r.created_by_email].join(' ').toLocaleLowerCase('pt-BR').includes(requestFilter.query.trim().toLocaleLowerCase('pt-BR')));
+ if(!items.length)return empty('Nenhuma solicitação encontrada','Registre um pedido ou uma sugestão de cliente.','☷');
+ return '<div class="table-wrap"><table><thead><tr><th>Cliente / solicitação</th><th>Tipo</th><th>Prioridade</th><th>Status</th><th>Registrado por</th><th>Ações</th></tr></thead><tbody>'+items.map(r=>'<tr><td><div class="table-title">'+esc(r.client)+'</div><div class="table-title" style="margin-top:4px">'+esc(r.title)+'</div><div class="table-sub request-body">'+esc(r.body)+'</div></td><td><span class="badge '+(r.kind==='sugestao'?'suggest':'')+'">'+REQUEST_KIND[r.kind]+'</span></td><td><span class="badge '+r.priority+'">'+PRIORITIES[r.priority]+'</span></td><td><span class="badge '+REQUEST_STATUS[r.status][1]+'">'+REQUEST_STATUS[r.status][0]+'</span></td><td><div class="table-sub">'+esc(r.created_by_email||'—')+'</div><div class="table-sub">'+esc(fmt(new Date(r.created_at),{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}))+'</div></td><td><div class="row-actions">'+(reqCanEdit(r)?'<button class="btn small" data-action="edit-request" data-id="'+esc(r.id)+'">Editar</button>':'')+(role==='admin'?'<button class="btn small danger" data-action="delete-request" data-id="'+esc(r.id)+'">Excluir</button>':'')+'</div></td></tr>').join('')+'</tbody></table></div>';
+}
+function renderRequestRows(){const r=$('#request-rows');if(r)r.innerHTML=requestRows()}
+function requestsPage(){
+ const stats=Object.entries(REQUEST_STATUS).map(([k,v])=>'<div class="stat"><div class="stat-icon">☷</div><div><div class="stat-label">'+v[0]+'</div><div class="stat-value">'+data.requests.filter(r=>r.status===k).length+'</div></div></div>').join('');
+ const opts=(items,value)=>items.map(([k,v])=>'<option value="'+esc(k)+'" '+(k===value?'selected':'')+'>'+esc(v)+'</option>').join('');
+ return heading('Solicitações de clientes','Registre solicitações, sugestões e acompanhe o andamento com a equipe.',addRequest)+'<div class="cards request-cards">'+stats+'</div><section class="panel"><div class="filterbar"><input class="field-search" id="request-search" placeholder="Pesquisar cliente, título ou funcionário..." value="'+esc(requestFilter.query)+'" aria-label="Pesquisar solicitações"><select id="request-status" aria-label="Status">'+opts([['all','Todos os status'],...Object.entries(REQUEST_STATUS).map(([k,v])=>[k,v[0]])],requestFilter.status)+'</select><select id="request-kind" aria-label="Tipo">'+opts([['all','Todos os tipos'],...Object.entries(REQUEST_KIND)],requestFilter.kind)+'</select></div><div id="request-rows">'+requestRows()+'</div></section>';
+}
+function field(label,key,value,attrs=''){return '<div class="form-field"><label for="x-'+key+'">'+label+'</label><input id="x-'+key+'" name="'+key+'" value="'+esc(value||'')+'" '+attrs+'></div>'}
+function dropdown(label,key,value,options){return '<div class="form-field"><label for="x-'+key+'">'+label+'</label><select id="x-'+key+'" name="'+key+'">'+options.map(([k,v])=>'<option value="'+esc(k)+'" '+(k===value?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></div>'}
+function extraForm(title,fields,handler){
+ $('#modal').innerHTML='<form id="extra-form"><header class="modal-head"><h2>'+title+'</h2><button type="button" data-action="close-modal" aria-label="Fechar">×</button></header><div class="form-body">'+fields+'</div><footer class="modal-footer"><button type="button" class="btn" data-action="close-modal">Cancelar</button><button type="submit" class="btn primary">Salvar</button></footer></form>';
+ $('#modal').showModal();$('#extra-form').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button[type=submit]');b.disabled=true;try{if(await handler(Object.fromEntries(new FormData(e.target))))$('#modal').close()}finally{b.disabled=false}})
+}
+async function extraWrite(query,message){
+ if(writing)return false;writing=true;
+ try{const result=check(await query());if(!result)throw Error('Registro não encontrado ou acesso negado.');while(syncing)await new Promise(r=>setTimeout(r,60));await sync(true);notify(message);return true}
+ catch(e){notify('Operação não concluída: '+(e.message||'verifique a conexão'),true);return false}finally{writing=false}
+}
+function requestForm(id){
+ if(!['admin','employee'].includes(role))return;const old=id?data.requests.find(r=>r.id===id):null;if(id&&(!old||!reqCanEdit(old)))return;const r=old||{};
+ const fields=field('Cliente *','client',r.client,'required maxlength="120" placeholder="Nome da empresa ou cliente"')+field('Título *','title',r.title,'required maxlength="130" placeholder="Ex.: Alteração no material"')+'<div class="form-field"><label for="x-body">Descrição *</label><textarea id="x-body" name="body" maxlength="1200" required placeholder="Descreva o pedido ou a sugestão">'+esc(r.body||'')+'</textarea></div><div class="form-grid">'+dropdown('Tipo','kind',r.kind||'solicitacao',Object.entries(REQUEST_KIND))+dropdown('Prioridade','priority',r.priority||'normal',Object.entries(PRIORITIES))+'</div>'+dropdown('Status','status',r.status||'pendente',Object.entries(REQUEST_STATUS).map(([k,v])=>[k,v[0]]));
+ extraForm(old?'Editar solicitação':'Nova solicitação',fields,async v=>{v.client=v.client.trim();v.title=v.title.trim();v.body=v.body.trim();if(!v.client||!v.title||!v.body){notify('Preencha todos os campos obrigatórios.',true);return false}
+ return extraWrite(()=>old?db.from(tables.requests).update(v).eq('id',old.id).select('id').maybeSingle():db.from(tables.requests).insert(v).select('id').single(),old?'Solicitação atualizada.':'Solicitação cadastrada.')});
+}
+function removeRequest(id){if(role!=='admin')return;const r=data.requests.find(x=>x.id===id);if(!r)return;confirmBox('Excluir solicitação?','O registro “'+r.title+'” será removido do banco.',()=>extraWrite(()=>db.from(tables.requests).delete().eq('id',id).select('id').maybeSingle(),'Solicitação excluída.'))}
+function accessPage(){
+ const email=session?.user?.email?.toLowerCase();
+ const rows=[...data.access].sort((a,b)=>a.email.localeCompare(b.email)).map(a=>'<tr><td><div class="table-title">'+esc(a.name||'—')+'</div><div class="table-sub">'+esc(a.email)+'</div></td><td><span class="role-tag">'+ROLE_LABEL[a.role]+'</span></td><td><span class="badge now">Autorizado</span></td><td><div class="row-actions">'+(a.email===email?'<span class="muted">Seu acesso</span>':'<button class="btn small" data-action="edit-access" data-id="'+esc(a.email)+'">Editar</button><button class="btn small danger" data-action="delete-access" data-id="'+esc(a.email)+'">Revogar</button>')+'</div></td></tr>').join('');
+ return heading('Gestão de acessos','Autorize os funcionários por e-mail e defina o perfil de cada conta.','<button class="btn primary" data-action="new-access">＋ Criar acesso</button>')+'<section class="panel"><header class="panel-head"><div><h2>Usuários autorizados</h2><p>Após a autorização, o usuário cria a senha no primeiro acesso e confirma seu e-mail.</p></div></header>'+(rows?'<div class="table-wrap"><table><thead><tr><th>Nome e e-mail</th><th>Perfil</th><th>Permissão</th><th>Ações</th></tr></thead><tbody>'+rows+'</tbody></table></div>':empty('Sem acessos adicionais','Crie um acesso para um funcionário ou TV.'))+'</section>';
+}
+function accessForm(email){
+ if(role!=='admin')return;const old=email?data.access.find(a=>a.email===email):null;if(email&&(!old||email===session?.user?.email?.toLowerCase()))return;const a=old||{};
+ const fields=field('Nome','name',a.name,'maxlength="120" placeholder="Nome do funcionário"')+field('E-mail *','email',a.email,'type="email" required maxlength="254" '+(old?'readonly':''))+dropdown('Perfil','role',a.role||'employee',Object.entries(ROLE_LABEL))+'<div class="form-field"><small>Administrador: controle total. Funcionário: agenda e avisos para leitura; solicitações para cadastro e edição própria. TV: apenas compromissos do dia e avisos ativos. A senha será criada pelo próprio usuário e não aparece neste painel.</small></div>';
+ extraForm(old?'Editar acesso':'Criar acesso',fields,async v=>{v.email=v.email.trim().toLowerCase();v.name=v.name.trim();if(v.email===session?.user?.email?.toLowerCase()){notify('Você não pode alterar seu próprio acesso.',true);return false}return extraWrite(()=>old?db.from(tables.access).update({name:v.name,role:v.role}).eq('email',old.email).select('email').maybeSingle():db.from(tables.access).insert(v).select('email').single(),old?'Acesso atualizado.':'Acesso autorizado. O usuário pode criar o primeiro acesso.')});
+}
+function revokeAccess(email){if(role!=='admin'||email===session?.user?.email?.toLowerCase())return;confirmBox('Revogar acesso?','A conta '+email+' perderá acesso ao painel, inclusive após atualizar a página.',()=>extraWrite(()=>db.from(tables.access).delete().eq('email',email).select('email').maybeSingle(),'Acesso revogado.'))}
+
+function render(){
+ $('#mini-clock').textContent=clock()+' • Horário de Brasília';
+ if(!role){showLogin();return} $('#auth-screen').classList.add('hidden');updateSyncStatus();$('#tv-admin').classList.toggle('hidden',role==='viewer');$('#tv-admin').textContent='← Voltar ao painel';$$('[data-admin-only]').forEach(b=>b.classList.toggle('hidden',role!=='admin'));if(role!=='admin'&&['admin','access'].includes(view))view='dashboard';
+ $('#app').classList.toggle('hidden',tvMode);$('#tv').classList.toggle('hidden',!tvMode);
+ if(tvMode){renderTV();return}
+ const names={dashboard:'Visão geral',agenda:'Compromissos',avisos:'Avisos',requests:'Solicitações',admin:'Gerenciar',access:'Acessos'};$('#crumb').textContent=names[view];
+ $$('[data-view]').filter(b=>b.closest('.nav')).forEach(b=>{b.classList.toggle('active',b.dataset.view===view);if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('#demo').innerHTML=storageOK?'':'<div class="demo-banner">Conexão indisponível. Os dados exibidos podem estar desatualizados. Reconectando automaticamente.</div>';
+ $('#content').innerHTML=view==='dashboard'?dashboard():view==='agenda'?heading('Compromissos','Organize reuniões, gravações, visitas e outras atividades.',role==='admin'?addEvent:'')+listTable('events'):view==='avisos'?heading('Avisos da equipe','Comunicados, folgas e lembretes para todos os funcionários.',role==='admin'?addNotice:'')+listTable('notices'):view==='requests'?requestsPage():view==='access'?accessPage():admin();
+}
+function resetFilter(){filter={query:'',date:'',status:'all'}}
+function renderTableOnly(){const kind=view==='agenda'?'events':view==='avisos'?'notices':adminTab;const area=$('#table-area');if(area)area.innerHTML=tableBody(kind,filterItems(kind,kind==='events'?sorted():noticesSorted(data.notices)))}
+function tvGroups(items,container,markup,limit){
+ if(!items.length)return [[]];
+ // Mede cada página na tela real para evitar que avisos longos fiquem ocultos.
+ const groups=[];let current=[];
+ for(const item of items){
+  const candidate=[...current,item];
+  container.innerHTML=candidate.map(markup).join('');
+  const overflow=container.clientHeight>0&&container.scrollHeight>container.clientHeight+2;
+  if(current.length&&(candidate.length>limit||overflow)){groups.push(current);current=[item]}else current=candidate;
+ }
+ if(current.length)groups.push(current);
+ return groups;
+}
+function renderTV(){
+ const e=sorted().filter(a=>a.date===today()),n=noticesSorted(data.notices.filter(a=>active(a)));
+ // Limites conservadores para manter a leitura em telas de TV. A paginação alterna automaticamente.
+ const ec=window.innerHeight<720?3:4,nc=window.innerHeight<720?2:3;
+ const eg=tvGroups(e,$('#tv-events'),eventMarkup,ec),ng=tvGroups(n,$('#tv-notices'),noticeMarkup,nc);
+ const ep=eg.length,np=ng.length;
+ const ei=tvPage%ep,ni=tvPage%np;
+ $('#tv-clock').textContent=clock();$('#tv-date').textContent=fmt(new Date(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('#tv-event-count').textContent=e.length+' '+(e.length===1?'compromisso':'compromissos');
+ $('#tv-notice-count').textContent=n.length+' '+(n.length===1?'aviso':'avisos');
+ $('#tv-events').innerHTML=e.length?eg[ei].map(eventMarkup).join(''):empty('Dia livre','Não há compromissos cadastrados para hoje.');
+ $('#tv-notices').innerHTML=n.length?ng[ni].map(noticeMarkup).join(''):empty('Tudo em dia','Nenhum aviso ativo para a equipe.','▤');
+ $('#tv-pages').textContent=(ep>1?'Agenda '+(ei+1)+'/'+ep+' · ':'')+(np>1?'Avisos '+(ni+1)+'/'+np+' · ':'')+'Atualização automática';
+ updateSyncStatus();
+}
+function switchView(v){if(role==='viewer'||!role||(role!=='admin'&&['admin','access'].includes(v)))return;if(v==='requests'&&view!==v)requestFilter={query:'',status:'all',kind:'all'};view=v;resetFilter();render()}
+function openTV(){const url=new URL(location.href);url.searchParams.set('tv','1');let w=window.open(url.href,'_blank');if(!w){tvMode=true;tvPage=0;render()}}
+function modalForm(kind,id){if(role!=='admin')return;
+ const ev=kind==='event',list=ev?data.events:data.notices,old=list.find(x=>x.id===id),x=old||{};
+ const fld=(label,name,value,opts='')=>'<div class="form-field"><label for="f-'+name+'">'+label+'</label><input id="f-'+name+'" name="'+name+'" value="'+esc(value)+'" '+opts+'></div>';
+ const sel=(label,name,val,opts)=>'<div class="form-field"><label for="f-'+name+'">'+label+'</label><select id="f-'+name+'" name="'+name+'">'+opts.map(([v,l])=>'<option value="'+esc(v)+'" '+(v===val?'selected':'')+'>'+esc(l)+'</option>').join('')+'</select></div>';
+ const area=(label,name,value,max,req=false)=>'<div class="form-field"><label for="f-'+name+'">'+label+'</label><textarea id="f-'+name+'" name="'+name+'" maxlength="'+max+'" '+(req?'required':'')+'>'+esc(value)+'</textarea></div>';
+ let fields=fld('Título *','title',x.title||'','required maxlength="130" placeholder="'+(ev?'Ex.: Gravação com cliente':'Ex.: Folga da Chana')+'"');
+ fields+=ev?'<div class="form-grid">'+fld('Data *','date',x.date||today(),'type="date" required')+sel('Categoria','type',x.type||'Reunião',Object.keys(TYPES).map(t=>[t,t]))+'</div><div class="form-grid">'+fld('Horário inicial *','start',x.start||'','type="time" required')+fld('Horário final','end',x.end||'','type="time"')+'</div>'+fld('Responsável / equipe','owner',x.owner||'','maxlength="100" placeholder="Ex.: Produção audiovisual"')+fld('Local','location',x.location||'','maxlength="100" placeholder="Ex.: Escritório ou cliente"')+area('Observações','notes',x.notes||'',500):
+ area('Comunicado *','body',x.body||'',360,true)+sel('Prioridade','priority',x.priority||'normal',Object.entries(PRIORITIES))+'<div class="form-grid">'+fld('Exibir a partir de','from',x.from||today(),'type="date"')+fld('Exibir até','to',x.to||'','type="date"')+'</div><div class="form-field"><small>Deixe a data final em branco para manter o aviso visível até que seja excluído ou editado.</small></div>'+fld('Publicado por','author',x.author||'','maxlength="100" placeholder="Ex.: Administrativo"');
+ $('#modal').innerHTML='<form id="record-form"><header class="modal-head"><h2>'+(old?'Editar ':'Novo ')+(ev?'compromisso':'aviso')+'</h2><button type="button" data-action="close-modal" aria-label="Fechar">×</button></header><div class="form-body">'+fields+'</div><footer class="modal-footer"><button type="button" class="btn" data-action="close-modal">Cancelar</button><button type="submit" class="btn primary">Salvar '+(ev?'compromisso':'aviso')+'</button></footer></form>';
+ $('#modal').showModal();
+ $('#record-form').addEventListener('submit',async e=>{
+ e.preventDefault();const v=Object.fromEntries(new FormData(e.target));v.title=v.title.trim();
+ if(!v.title){notify('Preencha o título.',true);return}
+ if(ev&&v.end&&v.end<=v.start){const f=$('#f-end');f.setCustomValidity('O horário final deve ser posterior ao inicial.');f.reportValidity();return}
+ if(!ev){v.body=v.body.trim();if(!v.body){notify('Preencha o comunicado.',true);return}if(v.from&&v.to&&v.to<v.from){const f=$('#f-to');f.setCustomValidity('A data final deve ser igual ou posterior à inicial.');f.reportValidity();return}}
+ const entry={...v,id:old?.id||uid(),demo:false},key=ev?'events':'notices';
+ const submit=e.target.querySelector('button[type="submit"]');submit.disabled=true;
+ try{if(await saveRecord(key,entry,!!old))$('#modal').close()}finally{submit.disabled=false}
+ });
+ $('#record-form').addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('')});
+}
+function confirmBox(title,message,fn){
+ $('#modal').innerHTML='<header class="modal-head"><h2>'+esc(title)+'</h2><button type="button" data-action="close-modal" aria-label="Fechar">×</button></header><div class="form-body"><div style="line-height:1.6">'+esc(message)+'</div></div><footer class="modal-footer"><button class="btn" data-action="close-modal">Cancelar</button><button class="btn danger" id="confirm-btn">Confirmar</button></footer>';
+ $('#modal').showModal();$('#confirm-btn').onclick=()=>{$('#modal').close();fn()};
+}
+function deleteItem(kind,id){if(role!=='admin')return;const key=kind==='event'?'events':'notices',item=data[key].find(a=>a.id===id);if(!item)return;confirmBox('Excluir registro?','“'+item.title+'” será removido do painel. Essa ação não pode ser desfeita.',()=>removeRecord(key,id))}
+function exportData(){const file=new Blob([JSON.stringify({events:data.events,notices:data.notices},null,2)],{type:'application/json'}),url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download='minuti-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Backup exportado.')}
+$('#import-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const next=normalize(JSON.parse(await f.text()));confirmBox('Importar backup?','Os registros reais do backup serão acrescentados ao banco com novos identificadores; isso pode criar duplicatas. Os registros atuais serão preservados.',()=>importBackup(next))}catch{notify('Arquivo inválido. Selecione um backup JSON exportado pelo painel.',true)}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.view){switchView(b.dataset.view);return}if(b.dataset.tab){adminTab=b.dataset.tab;resetFilter();render();return}
+ const a=b.dataset.action,id=b.dataset.id;
+ if(!a)return;
+ if(a==='logout'){logout();return} if(!role)return;
+ if(a==='new-request')requestForm();
+ else if(a==='edit-request')requestForm(id);
+ else if(a==='delete-request')removeRequest(id);
+ else if(a==='new-access')accessForm();
+ else if(a==='edit-access')accessForm(id);
+ else if(a==='delete-access')revokeAccess(id);
+ else if(a==='new-event'||a==='new-notice')modalForm(a.slice(4));
+ else if(a==='edit-event'||a==='edit-notice')modalForm(a.slice(5),id);
+ else if(a==='delete-event'||a==='delete-notice')deleteItem(a.slice(7),id);
+ else if(a==='close-modal')$('#modal').close();
+ else if(a==='open-tv')openTV();
+ else if(a==='exit-tv'&&role!=='viewer'){tvMode=false;const u=new URL(location.href);u.searchParams.delete('tv');try{history.replaceState({},'',u.href)}catch{}switchView('dashboard')}
+ else if(a==='fullscreen'){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{})}else{$('#tv').requestFullscreen?.().catch(()=>notify('Use F11 para ativar a tela cheia.',true))}}
+ else if(a==='clear-filter'){resetFilter();render()}
+ else if(a==='export'&&role==='admin')exportData();
+ else if(a==='import'&&role==='admin')$('#import-file').click();
+});
+document.addEventListener('input',e=>{if(e.target.id==='search'){filter.query=e.target.value;renderTableOnly()}else if(e.target.id==='request-search'){requestFilter.query=e.target.value;renderRequestRows()}});
+document.addEventListener('change',e=>{if(e.target.id==='date-filter'){filter.date=e.target.value;renderTableOnly()}else if(e.target.id==='status-filter'){filter.status=e.target.value;renderTableOnly()}else if(e.target.id==='request-status'){requestFilter.status=e.target.value;renderRequestRows()}else if(e.target.id==='request-kind'){requestFilter.kind=e.target.value;renderRequestRows()}});
+setInterval(()=>{if(!role)return;const now=clock(),day=today();if(tvMode&&Date.now()-tvStamp>12000){tvStamp=Date.now();tvPage++;renderTV()}if(now!==lastMinute||day!==lastDay){lastMinute=now;lastDay=day;if(tvMode){renderTV()}else if(view==='dashboard'&&!$('#modal').open){render()}else{$('#mini-clock').textContent=now+' • Horário de Brasília';if(!$('#modal').open)renderTableOnly()}}},1000);
+window.addEventListener('resize',()=>{if(tvMode&&role)renderTV()});window.addEventListener('focus',()=>sync());
+setInterval(()=>sync(),10000);
+initAuth();
+</script>
+</body>
+</html>
